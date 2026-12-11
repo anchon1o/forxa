@@ -1,5 +1,8 @@
 # Melloras diarias
 
+- 2026-12-11: Exportar a PDF só algunhas filas (por exemplo 1-5, 8) para reimprimir cartas soltas.
+- 2026-12-11: 14 iconas novas na biblioteca (poción, bomba, martelo, libro, pergamiño, bandeira, árbore, montaña, nube, cogomelo, pegada, campá, nota musical, trofeo) e a biblioteca agora fai scroll.
+- 2026-12-11: Mesa de probas: arrastrar unha carta ao seu mazo devólvea ao fondo, e novo botón para recoller todas as cartas e barallar.
 - 2026-12-11: Selección múltiple de capas (Maiús+clic ou botón no móbil) para movelas, aliñalas, distribuílas, copialas e borralas xuntas; Ctrl+A e Esc.
 - 2026-12-11: Na táboa de datos, ordenar por calquera columna e duplicar filas.
 - 2026-12-11: Corrixido no móbil: o botón + de compoñentes e os botóns de capas (subir, baixar, duplicar, borrar) estaban ocultos.
