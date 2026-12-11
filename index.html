@@ -77,6 +77,9 @@ aside h2:first-child{margin-top:0}
 #overlay{position:absolute;inset:0;cursor:default;touch-action:none}
 .toolbar{display:flex;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 .toolbar .sep{width:1px;height:20px;background:var(--line)}
+.toolbar label.dsearch{flex:0 1 220px;min-width:120px;gap:5px;border:1px solid var(--line);border-radius:6px;padding:0 7px;background:var(--panel);height:30px;color:var(--ink2)}
+.dsearch .ic{width:16px;height:16px;flex:none}.dsearch input{border:0;outline:0;background:transparent;padding:0;min-width:0;color:var(--ink)}
+.dsearch:focus-within{border-color:var(--accent)}
 .toolbar label{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2)}
 .sides{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .sides button{border:0;border-radius:0} .sides button.on{background:var(--ink);color:var(--bg)}
@@ -131,6 +134,7 @@ dialog h3{margin:0 0 10px;font-size:16px}
   .toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .toolbar>*{flex:0 0 auto}
   .toolbar .hint,.toolbar .spacer{display:none}
+  .toolbar #dataCount:not(:empty){display:inline;white-space:nowrap}
   .toolbar label input[type=range]{width:70px}
   #matWrap{padding:10px}
   #editFab{display:block;position:absolute;right:14px;bottom:14px;z-index:5;border-radius:24px;padding:10px 16px;background:var(--accent);color:#fff;border:0;box-shadow:0 4px 14px rgba(0,0,0,.35);font-weight:600}
@@ -265,6 +269,9 @@ label.tog:has(input:checked){color:var(--accent);background:var(--bg)}
         <button class="icon" id="btnCsv" data-ico="folder" data-tip="importCsv"></button>
         <input type="file" id="csvFile" accept=".csv,.xlsx,.xls,.ods,text/csv" hidden>
         <button class="icon" id="btnCsvOut" data-ico="download" data-tip="exportCsv"></button>
+        <div class="sep"></div>
+        <label class="dsearch" data-tip="searchData"><span data-ico="search"></span><input type="search" id="dataSearch" autocomplete="off"></label>
+        <span class="hint" id="dataCount"></span>
         <div class="spacer"></div>
         <span class="hint" id="dataHint"></span>
       </div>
@@ -393,7 +400,7 @@ label.tog:has(input:checked){color:var(--accent);background:var(--bg)}
 <script>
 /* ===================== i18n ===================== */
 const I18N={
-gl:{new:"Novo",importZip:"Importar .zip",exportZip:"Gardar .zip",exportPdf:"Exportar PDF",components:"Compoñentes",addCards:"+ Cartas",assets:"Imaxes",dropAssets:"Toca ou arrastra imaxes aquí",
+gl:{searchData:"Buscar nos datos",searchCount:"{n} de {t}",new:"Novo",importZip:"Importar .zip",exportZip:"Gardar .zip",exportPdf:"Exportar PDF",components:"Compoñentes",addCards:"+ Cartas",assets:"Imaxes",dropAssets:"Toca ou arrastra imaxes aquí",
 tabDesign:"Deseño",tabData:"Datos",tabPreview:"Vista previa",tabTable:"Mesa",tbLoad:"Cargar compoñentes",tbReset:"Limpar mesa",tbCounter:"+ Contador",tbHint:"Clic no mazo: rouba á man · Maiús+clic ou clic dereito: á mesa · Dobre clic: voltear · R: xirar · F: voltear · Supr: retirar",tbLog:"Rexistro",tbHand:"Man (clic nunha carta para xogala; arrastra cartas da mesa aquí)",tbShuffle:"Barallar",tbLoaded:"Mesa preparada",tbDrewHand:"Rouba á man",tbDrewTable:"Rouba á mesa",tbShuffled:"Barallado",tbPlayed:"Xoga",tbToHand:"Á man",front:"Anverso",back:"Reverso",addText:"+ Texto",addImage:"+ Imaxe",addRect:"+ Rectángulo",addEllipse:"+ Elipse",guides:"Guías",previewRow:"Fila",zoom:"Zoom",
 addRow:"+ Fila",addCol:"+ Columna",importCsv:"Importar CSV/Excel",exportCsv:"Exportar CSV",exportPng:"PNG (zip)",layers:"Capas",duplicate:"Duplicar",delete:"Eliminar",properties:"Propiedades",
 paper:"Papel",margin:"Marxe (mm)",gap:"Separación (mm)",includeBleed:"Incluír sangrado",duplex:"Páxina de reversos",backOffset:"Axuste reverso (mm)",dpi:"Resolución (ppp)",cancel:"Cancelar",generate:"Xerar",
@@ -406,7 +413,7 @@ x:"X (mm)",y:"Y (mm)",w:"Ancho (mm)",h:"Alto (mm)",bg:"Fondo",custom:"Personaliz
 tokens:"Fichas",addTokens:"+ Fichas",board:"Taboleiro",addBoard:"+ Taboleiro",box:"Caixa",addBox:"+ Caixa",addPoly:"+ Polígono",rot:"Rotación (°)",sides:"Lados",star:"Estrela",inner:"Interior estrela",outline:"Contorno (mm)",outlineColor:"Cor contorno",richHint:"**negra** e *cursiva* dentro do texto; [icona] para iconas.",shadow:"Sombra",shColor:"Cor sombra",shBlur:"Desenfoque (mm)",shOffset:"Desprazamento (mm)",fonts:"Fontes",uploadFont:"Subir fonte (.ttf, .otf, .woff2)",fontHint:"Escribe o nome exacto dunha fonte de fonts.google.com ou sube un ficheiro de fonte libre.",fontAdded:"Fonte engadida:",fontNotFound:"Non se atopou a fonte",iconLib:"★ Biblioteca de iconas",iconHint:"Toca unha icona: engádese ás imaxes e úsase como [nome]",fit:"Encaixar",editLayer:"✎ Editar capa",copied:"Capa copiada",pasted:"Capa pegada",saveModel:"Gardar como modelo",modelSaved:"Modelo gardado",myModels:"Os meus modelos (clic dereito para borrar)",sheet:"Regulamento",addSheet:"+ Regulamento",sheetHint:"Cada fila da táboa é unha páxina. O PDF sae a tamaño real, unha páxina por fila.",die:"Dado",addDie:"+ Dado",cardW:"Ancho carta (mm)",cardH:"Alto carta (mm)",count:"Nº de cartas",thick:"Grosor carta (mm)",check:"Comprobar",chkSafe:"Fóra do marxe seguro",chkNoImg:"Imaxe non atopada",chkLowRes:"Imaxe de baixa resolución para 300 ppp",chkShrunk:"O texto reduciuse para caber",chkOverflow:"O texto non cabe",chkEmpty:"Texto baleiro nesta fila",chkOk:"Todo correcto.",folds:"Pregos (col × fil)",chooseModel:"Escolle un modelo de cartas",printProfile:"Perfil",shape:"Forma",size:"Tamaño (mm)",round:"Redonda",square:"Cadrada",hex:"Hexagonal",rules:"Regras",addRule:"+ Regra",isEmpty:"baleiro",notEmpty:"non baleiro",contains:"contén",hide:"ocultar",show:"mostrar",dataHint:"Usa {columna} nos textos, imaxes e cores; [nome-de-imaxe] insire unha icona no texto. A columna «cantidade» indica copias.",previewCount:"{n} cartas ({r} filas)",
 saved:"Gardado",pdfDone:"PDF xerado",zipDone:"Proxecto gardado",imported:"Proxecto importado",csvDone:"{n} filas importadas",confirmNew:"Crear un proxecto novo? Perderase o actual se non o gardaches.",
 sample:"Exemplo",noRows:"Sen filas: engade datos na pestana Datos.",left:"Esquerda",center:"Centro",right:"Dereita",top:"Arriba",middle:"Medio",bottom:"Abaixo",layer:"Capa",imgHint:"Nome de imaxe ou {columna}",pattern:"Patrón",addPattern:"Patrón / textura",patterns:"Texturas e mosaicos",patternsHint:"Escolle cores e toca un deseño. Se tes unha capa de patrón seleccionada, cámbiase; se non, créase de fondo a sangrado completo.",addComponent:"Novo compoñente",undo:"Desfacer",redo:"Refacer",up:"Subir",down:"Baixar",dice:"Tirar dado",tts:"Tabletop Simulator",tbLoadShort:"Preparar",orientation:"Cambiar orientación",sizeMm:"Tamaño (mm)",size:"Tamaño (pt)",kind:"Deseño",c1:"Cor motivo",c2:"Cor fondo",cell:"Cela (mm)",thick:"Grosor / escala",angle:"Ángulo (°)",stagger:"Filas alternas",jitter:"Xiro aleatorio (°)",seed:"Semente",icon:"Icona",pat_dots:"Lunares",pat_stripes:"Raias",pat_checker:"Xadrez",pat_grid:"Reixa",pat_diamonds:"Arlequín",pat_hex:"Panal",pat_triangles:"Triángulos",pat_waves:"Ondas",pat_chevron:"Chevron",pat_scales:"Escamas",pat_crosses:"Cruces",pat_stars:"Estrelas",pat_icon:"Iconas",pat_noise:"Papel / gran",round:"Máscara redonda",grad:"Degradado",gradNone:"Sen degradado",linear:"Lineal",radial:"Radial",fill2:"Cor final",gAngle:"Ángulo degradado (°)",dataHint:"Usa {columna} nos textos, imaxes e cores; {#} é o número de fila e {total} o total. [icona] insire unha icona e **negra** / *cursiva* dan formato. A columna «cantidade» indica copias.",iz:"Zoom imaxe",ix:"Encadre horizontal",iy:"Encadre vertical",frame:"Marco",addFrame:"Marco decorativo",style:"Estilo",gap:"Separación (mm)",fr_simple:"Simple",fr_double:"Dobre",fr_corners:"Esquinas",fr_dotted:"Punteado",fr_deco:"Art déco",fr_ticket:"Billete",flip:"Voltear",versions:"Versións",versionsHint:"Garda instantáneas do proxecto neste navegador. Tamén se garda unha automática cada 10 minutos e antes de crear ou importar un proxecto.",saveVersion:"Gardar versión",noVersions:"Aínda non hai versións.",autoVersion:"Automática",manualVersion:"Manual",restore:"Restaurar",confirmRestore:"Restaurar esta versión? O estado actual gárdase antes como versión.",beforeRestore:"Antes de restaurar",beforeNew:"Antes de proxecto novo",beforeImport:"Antes de importar",restored:"Versión restaurada",cloud:"Nube",cloudLoginHint:"Entra co teu correo: recibirás unha ligazón para acceder. Os proxectos gárdanse na túa conta e podes abrilos desde calquera dispositivo.",sendLink:"Enviar ligazón",linkSent:"Revisa o correo e abre a ligazón",logout:"Saír",cloudSave:"Gardar na nube (Ctrl+S)",cloudLinked:"Este proxecto está vinculado á nube: ao gardar, actualízase.",cloudEmpty:"Aínda non tes proxectos na nube.",open:"Abrir",cloudSaving:"Gardando na nube…",cloudSaved:"Gardado na nube",cloudLoading:"Abrindo…",untitled:"Sen nome",cloudClean:"Limpar ficheiros sen usar",cloudUsage:"Espazo usado: {u} de {q}",cloudCleaned:"{n} ficheiros borrados",cloudSkipped:"Gardado. {n} ficheiros quedaron só neste dispositivo (límite de espazo ou tamaño)",cloudMissing:"Aberto. Faltan {n} imaxes que só estaban noutro dispositivo",cloudTooBig:"O proxecto é demasiado grande para a nube",dieType:"Tipo de dado",edge:"Aresta (mm)",inkColor:"Cor da tinta",dieFaces:"Caras",dieHint:"Cada fila da táboa é unha cara: valor, icona ou cor. No editor deseñas unha cara; no PDF sae o desenvolvemento para recortar e pregar.",makeStickers:"Crear pegatinas para dados en branco",stickers:"Pegatinas",dieNet:"Desenvolvemento (así sae no PDF)"},
-es:{new:"Nuevo",importZip:"Importar .zip",exportZip:"Guardar .zip",exportPdf:"Exportar PDF",components:"Componentes",addCards:"+ Cartas",assets:"Imágenes",dropAssets:"Toca o arrastra imágenes aquí",
+es:{searchData:"Buscar en los datos",searchCount:"{n} de {t}",new:"Nuevo",importZip:"Importar .zip",exportZip:"Guardar .zip",exportPdf:"Exportar PDF",components:"Componentes",addCards:"+ Cartas",assets:"Imágenes",dropAssets:"Toca o arrastra imágenes aquí",
 tabDesign:"Diseño",tabData:"Datos",tabPreview:"Vista previa",tabTable:"Mesa",tbLoad:"Cargar componentes",tbReset:"Limpiar mesa",tbCounter:"+ Contador",tbHint:"Clic en el mazo: roba a la mano · Mayús+clic o clic derecho: a la mesa · Doble clic: voltear · R: girar · F: voltear · Supr: retirar",tbLog:"Registro",tbHand:"Mano (clic en una carta para jugarla; arrastra cartas de la mesa aquí)",tbShuffle:"Barajar",tbLoaded:"Mesa preparada",tbDrewHand:"Roba a la mano",tbDrewTable:"Roba a la mesa",tbShuffled:"Barajado",tbPlayed:"Juega",tbToHand:"A la mano",front:"Anverso",back:"Reverso",addText:"+ Texto",addImage:"+ Imagen",addRect:"+ Rectángulo",addEllipse:"+ Elipse",guides:"Guías",previewRow:"Fila",zoom:"Zoom",
 addRow:"+ Fila",addCol:"+ Columna",importCsv:"Importar CSV/Excel",exportCsv:"Exportar CSV",exportPng:"PNG (zip)",layers:"Capas",duplicate:"Duplicar",delete:"Eliminar",properties:"Propiedades",
 paper:"Papel",margin:"Margen (mm)",gap:"Separación (mm)",includeBleed:"Incluir sangrado",duplex:"Página de reversos",backOffset:"Ajuste reverso (mm)",dpi:"Resolución (ppp)",cancel:"Cancelar",generate:"Generar",
@@ -459,12 +466,13 @@ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><pat
 history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',frame:'<rect x="3" y="3" width="18" height="18" rx="1"/><rect x="6.5" y="6.5" width="11" height="11"/>',left:'<path d="M15 18l-6-6 6-6"/>',right:'<path d="M9 18l6-6-6-6"/>',
 cloud:'<path d="M17.5 19H7a5 5 0 1 1 1.4-9.8A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8z"/>',
 folder:'<path d="M3 19V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2"/><path d="M3 19l3-8h16l-3 8z"/>',
-rotate:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'
+rotate:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'
 };
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[n]||''}</svg>`;
 function applyIcons(root=document){root.querySelectorAll('[data-ico]').forEach(e=>{const lbl=e.dataset.lblI18n?t(e.dataset.lblI18n):e.dataset.lbl;e.innerHTML=ico(e.dataset.ico)+(lbl?`<span>${lbl}</span>`:'')});
   root.querySelectorAll('[data-tip]').forEach(e=>{const v=t(e.dataset.tip);e.setAttribute('aria-label',v);if(e.tagName!=='BUTTON'&&e.tagName!=='LABEL')e.title=v})}
-function applyI18n(){document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));applyIcons();$('#dataHint').textContent=t('dataHint');document.documentElement.lang=LANG}
+function applyI18n(){document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));applyIcons();$('#dataHint').textContent=t('dataHint');$('#dataSearch').placeholder=t('searchData');document.documentElement.lang=LANG}
 
 /* ===================== presets & state ===================== */
 const PRESETS=[["Mini americana",41,63],["Mini euro",44,68],["Estreita (skinny)",44,89],["Mini cadrada",50,50],["Americana",56,87],["Bridge",57,89],["Xaponesa (Yu-Gi-Oh)",59,86],["Euro",59,92],["Española",61,95],["Poker (Magic)",63,88],["Cadrada pequena",63,63],["Cadrada",70,70],["Tarot",70,120],["Cadrada grande",80,80],["Dixit",80,120],["Tarxeta de visita",85,55],["Jumbo",89,127],["Oversize",120,120]];
@@ -979,10 +987,15 @@ function renderData(){
   const thx=document.createElement('th');thx.style.minWidth='40px';thead.appendChild(thx);tb.appendChild(thead);
   c.rows.forEach((r,ri)=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="n">${ri+1}</td>`;
     c.columns.forEach(col=>{const td=document.createElement('td');const inp=document.createElement('input');inp.value=r[col]??'';inp.oninput=()=>{r[col]=inp.value;save()};inp.onchange=()=>{renderRowSel();drawEditor()};td.appendChild(inp);tr.appendChild(td)});
-    const td=document.createElement('td');td.className='n';td.innerHTML='<button class="small icon">×</button>';td.querySelector('button').onclick=()=>{pushUndo();c.rows.splice(ri,1);renderAll();save()};tr.appendChild(td);tb.appendChild(tr)});
-  w.innerHTML='';w.appendChild(tb);
+    const td=document.createElement('td');td.className='n';td.innerHTML='<button class="small icon">×</button>';td.querySelector('button').onclick=()=>{pushUndo();c.rows.splice(ri,1);renderAll();save()};tr.appendChild(td);tr.dataset.ri=ri;tb.appendChild(tr)});
+  w.innerHTML='';w.appendChild(tb);filterData();
 }
-$('#btnAddRow').onclick=()=>{const c=comp();if(!c)return;pushUndo();c.rows.push({});renderAll();save();const inps=$('#dataWrap').querySelectorAll('tr:last-child input');inps[0]?.focus()};
+const fold=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function filterData(){const c=comp(),q=fold($('#dataSearch').value.trim()),out=$('#dataCount');if(!c){out.textContent='';return}let n=0;
+  $$('#dataWrap tr[data-ri]').forEach(tr=>{const r=c.rows[+tr.dataset.ri]||{};const ok=!q||String(+tr.dataset.ri+1)===q||c.columns.some(k=>fold(r[k]).includes(q));tr.hidden=!ok;if(ok)n++});
+  out.textContent=q?t('searchCount',{n,t:c.rows.length}):''}
+$('#dataSearch').oninput=filterData;
+$('#btnAddRow').onclick=()=>{const c=comp();if(!c)return;$('#dataSearch').value='';pushUndo();c.rows.push({});renderAll();save();const inps=$('#dataWrap').querySelectorAll('tr:last-child input');inps[0]?.focus()};
 $('#btnAddCol').onclick=()=>{const c=comp();if(!c)return;const n=prompt(t('addCol'),'columna'+(c.columns.length+1));if(!n)return;const nv=n.trim().replace(/[{}]/g,'');if(c.columns.includes(nv))return;pushUndo();c.columns.push(nv);renderAll();save()};
 $('#btnCsv').onclick=()=>$('#csvFile').click();
 function loadTable2(cols,data){const c=comp();pushUndo();c.columns=cols;c.rows=data.map(r=>{const o={};cols.forEach(k=>o[k]=String(r[k]??'').trim());return o});renderAll();save();toast(t('csvDone',{n:c.rows.length}))}
