@@ -1,4 +1,7 @@
 # Melloras diarias
 
+- 2026-12-11: Selección múltiple de capas (Maiús+clic ou botón no móbil) para movelas, aliñalas, distribuílas, copialas e borralas xuntas; Ctrl+A e Esc.
+- 2026-12-11: Na táboa de datos, ordenar por calquera columna e duplicar filas.
+- 2026-12-11: Corrixido no móbil: o botón + de compoñentes e os botóns de capas (subir, baixar, duplicar, borrar) estaban ocultos.
 - 2026-12-11: Buscador na pestana Datos para filtrar filas por calquera texto (sen ter en conta acentos), co número de resultados.
 - 2026-12-11: Mover capas coas frechas do teclado agora pódese desfacer (Ctrl+Z) e corrixiuse un erro ao abrir a app no móbil.
