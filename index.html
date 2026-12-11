@@ -681,7 +681,7 @@ function mkLayer(type,o={}){
   if(type==='text')Object.assign(base,{outline:0,outlineColor:'#FFFFFF'});
   return Object.assign(base,o);
 }
-const comp=()=>P.components.find(c=>c.id===sel.comp);
+const comp=()=>P?.components.find(c=>c.id===sel.comp);
 const side=()=>comp()?.[sel.side];
 const layer=()=>side()?.layers.find(l=>l.id===sel.layer);
 const qtyCol=c=>c.columns.find(k=>QTY.includes(k.toLowerCase()));
@@ -837,6 +837,7 @@ ov.addEventListener('pointermove',e=>{if(!drag)return;const p=ptToMm(e);const L=
   drawEditor();renderProps(true)});
 ov.addEventListener('pointerup',()=>{if(drag){drag=null;snapLines=[];drawEditor();save()}});
 ov.addEventListener('dblclick',()=>{const L=layer();if(L?.type==='text'){const v=prompt(t('text'),L.text);if(v!==null){pushUndo();L.text=v;renderAll()}}});
+let nudgeT=null;
 document.addEventListener('keydown',e=>{const tag=e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
   if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();doUndo();return}if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.key==='Z')||(e.shiftKey&&e.key==='z'))){e.preventDefault();doRedo();return}
   if((e.ctrlKey||e.metaKey)&&e.key==='v'&&clip&&comp()){e.preventDefault();pushUndo();const ls=JSON.parse(clip);ls.forEach(n=>{n.id=uid();side().layers.push(n)});sel.layer=ls[ls.length-1].id;renderAll();save();toast(t('pasted'));return}
@@ -845,6 +846,7 @@ document.addEventListener('keydown',e=>{const tag=e.target.tagName;if(tag==='INP
   if((e.ctrlKey||e.metaKey)&&e.key==='d'){e.preventDefault();$('#btnLayerDup').click();return}
   if(L.locked)return;const d=e.shiftKey?5:0.5;
   if(e.key==='Delete'||e.key==='Backspace'){delLayer();return}
+  if(e.key.startsWith('Arrow')&&!e.repeat&&(nudgeT===null||Date.now()-nudgeT>800))pushUndo();if(e.key.startsWith('Arrow'))nudgeT=Date.now();
   if(e.key==='ArrowLeft')L.x-=d;else if(e.key==='ArrowRight')L.x+=d;else if(e.key==='ArrowUp')L.y-=d;else if(e.key==='ArrowDown')L.y+=d;else return;
   e.preventDefault();drawEditor();renderProps(true);save()});
 const isMobile=()=>matchMedia('(max-width:700px)').matches;
