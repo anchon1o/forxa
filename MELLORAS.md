@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-12: Catro texturas novas para fondos e reversos: ladrillos, cadros escoceses, aneis e espiga.
 - 2026-12-11: Exportar a PDF só algunhas filas (por exemplo 1-5, 8) para reimprimir cartas soltas.
 - 2026-12-11: 14 iconas novas na biblioteca (poción, bomba, martelo, libro, pergamiño, bandeira, árbore, montaña, nube, cogomelo, pegada, campá, nota musical, trofeo) e a biblioteca agora fai scroll.
 - 2026-12-11: Mesa de probas: arrastrar unha carta ao seu mazo devólvea ao fondo, e novo botón para recoller todas as cartas e barallar.
