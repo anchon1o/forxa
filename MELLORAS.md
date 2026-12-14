@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-14: Mesa de probas: ao tocar unha carta ou ficha aparece unha barra con botóns para xirala, voltela, levala á man, devolvela ao mazo ou retirala (útil no móbil, sen teclado).
 - 2026-12-13: Nova axuda de atallos de teclado (botón co teclado na barra superior ou tecla ?), en galego e castelán.
 - 2026-12-12: Catro texturas novas para fondos e reversos: ladrillos, cadros escoceses, aneis e espiga.
 - 2026-12-11: Exportar a PDF só algunhas filas (por exemplo 1-5, 8) para reimprimir cartas soltas.
