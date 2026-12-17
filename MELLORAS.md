@@ -1,7 +1,7 @@
 # Melloras diarias
 
-- 2026-12-16: Novos botóns para subir e baixar un compoñente na lista, para escoller a orde en que saen no PDF, na vista previa e na mesa de probas.
 - 2026-12-17: Mesa de probas: os contadores teñen nome (Vida, Ouro…) e tocando o número pódese escribir o valor directamente; os novos contadores xa non saen uns enriba doutros.
+- 2026-12-16: Novos botóns para subir e baixar un compoñente na lista, para escoller a orde en que saen no PDF, na vista previa e na mesa de probas.
 - 2026-12-15: Mesa de probas: tocar un dado vólveo tirar cunha pequena animación, móstrase o seu tipo (d6, d20…) e ten un botón × para retiralo, cómodo no móbil.
 - 2026-12-14: Mesa de probas: ao tocar unha carta ou ficha aparece unha barra con botóns para xirala, voltela, levala á man, devolvela ao mazo ou retirala (útil no móbil, sen teclado).
 - 2026-12-13: Nova axuda de atallos de teclado (botón co teclado na barra superior ou tecla ?), en galego e castelán.
