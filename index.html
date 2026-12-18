@@ -106,8 +106,11 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);c
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h3{margin:0 0 10px;font-size:16px}
 .hint{font-size:12px;color:var(--ink2);margin:4px 0 8px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1}
+#toast.on.act{pointer-events:auto}
+#toast button{background:transparent;border:1px solid #E05A32;color:#E05A32;border-radius:6px;padding:3px 10px;font:inherit;font-weight:600;white-space:nowrap}
+@media (max-width:700px){#toast{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
 .empty{margin:auto;color:#fff;text-align:center;max-width:320px}
 .empty button{margin-top:10px}
 #mnav,.sheetHead,#editFab{display:none}
@@ -425,7 +428,7 @@ addRow:"+ Fila",addCol:"+ Columna",importCsv:"Importar CSV/Excel",exportCsv:"Exp
 paper:"Papel",margin:"Marxe (mm)",gap:"Separación (mm)",includeBleed:"Incluír sangrado",duplex:"Páxina de reversos",backOffset:"Axuste reverso (mm)",dpi:"Resolución (ppp)",cancel:"Cancelar",generate:"Xerar",
 pdfHint:"Marcas de corte nas marxes. Para dobre cara, imprime voltando polo lado longo.",
 name:"Nome",format:"Formato",width:"Ancho (mm)",height:"Alto (mm)",bleed:"Sangrado (mm)",safe:"Marxe seguro (mm)",radius:"Esquinas (mm)",backMode:"Reverso",backCommon:"Común a todas",backPerRow:"Varía por fila",
-noComp:"Crea un compoñente de cartas para empezar.",noLayer:"Selecciona unha capa.",cards:"cartas",deleteComp:"Eliminar compoñente",
+noComp:"Crea un compoñente de cartas para empezar.",noLayer:"Selecciona unha capa.",cards:"cartas",deleteComp:"Eliminar compoñente",compDeleted:"Compoñente eliminado",compRestored:"Compoñente recuperado",
 text:"Texto",font:"Fonte",size:"Tamaño (pt)",color:"Cor",align:"Aliñación",valign:"Vertical",bold:"Grosa",italic:"Cursiva",autofit:"Reducir se non cabe",lineH:"Interliñado",
 image:"Imaxe",imgFit:"Axuste",cover:"Recortar",contain:"Encaixar",fill:"Recheo",stroke:"Bordo",strokeW:"Grosor (mm)",opacity:"Opacidade",rotation:"Rotación",
 x:"X (mm)",y:"Y (mm)",w:"Ancho (mm)",h:"Alto (mm)",bg:"Fondo",custom:"Personalizado",
@@ -438,7 +441,7 @@ addRow:"+ Fila",addCol:"+ Columna",importCsv:"Importar CSV/Excel",exportCsv:"Exp
 paper:"Papel",margin:"Margen (mm)",gap:"Separación (mm)",includeBleed:"Incluir sangrado",duplex:"Página de reversos",backOffset:"Ajuste reverso (mm)",dpi:"Resolución (ppp)",cancel:"Cancelar",generate:"Generar",
 pdfHint:"Marcas de corte en los márgenes. Para doble cara, imprime volteando por el lado largo.",
 name:"Nombre",format:"Formato",width:"Ancho (mm)",height:"Alto (mm)",bleed:"Sangrado (mm)",safe:"Margen seguro (mm)",radius:"Esquinas (mm)",backMode:"Reverso",backCommon:"Común a todas",backPerRow:"Varía por fila",
-noComp:"Crea un componente de cartas para empezar.",noLayer:"Selecciona una capa.",cards:"cartas",deleteComp:"Eliminar componente",
+noComp:"Crea un componente de cartas para empezar.",noLayer:"Selecciona una capa.",cards:"cartas",deleteComp:"Eliminar componente",compDeleted:"Componente eliminado",compRestored:"Componente recuperado",
 text:"Texto",font:"Fuente",size:"Tamaño (pt)",color:"Color",align:"Alineación",valign:"Vertical",bold:"Negrita",italic:"Cursiva",autofit:"Reducir si no cabe",lineH:"Interlineado",
 image:"Imagen",imgFit:"Ajuste",cover:"Recortar",contain:"Encajar",fill:"Relleno",stroke:"Borde",strokeW:"Grosor (mm)",opacity:"Opacidad",rotation:"Rotación",
 x:"X (mm)",y:"Y (mm)",w:"Ancho (mm)",h:"Alto (mm)",bg:"Fondo",custom:"Personalizado",
@@ -729,8 +732,9 @@ const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('forxa',1
 let saveT;function save(){for(const k in imgCache)delete imgCache[k];clearTimeout(saveT);saveT=setTimeout(()=>{P.name=$('#projName').value;DB.set('current',JSON.parse(JSON.stringify(P)))},400)}
 function pushUndo(){undo.push(JSON.stringify(comp()));if(undo.length>60)undo.shift();redo=[]}
 function applyState(js){const c=JSON.parse(js);const i=P.components.findIndex(x=>x.id===c.id);if(i>=0)P.components[i]=c;renderAll()}
-function doUndo(){if(!undo.length)return;redo.push(JSON.stringify(comp()));applyState(undo.pop())}
-function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(comp()));applyState(redo.pop())}
+function delComp(c){const i=P.components.indexOf(c);if(i<0)return;undo.push(JSON.stringify({__delComp:c,__at:i}));if(undo.length>60)undo.shift();P.components.splice(i,1);sel={comp:P.components[Math.min(i,P.components.length-1)]?.id||null,side:'front',layer:null,row:0};lastFit=null;renderAll();save()}
+function doUndo(){if(!undo.length)return;const o=JSON.parse(undo[undo.length-1]);if(o&&o.__delComp){undo.pop();const c=o.__delComp;P.components.splice(Math.min(o.__at,P.components.length),0,c);redo.push(JSON.stringify({__reDel:c.id}));sel={comp:c.id,side:'front',layer:null,row:0};lastFit=null;renderAll();save();toast(t('compRestored'));return}redo.push(JSON.stringify(comp()));applyState(undo.pop())}
+function doRedo(){if(!redo.length)return;const o=JSON.parse(redo[redo.length-1]);if(o&&o.__reDel){redo.pop();const c=P.components.find(x=>x.id===o.__reDel);if(c)delComp(c);return}undo.push(JSON.stringify(comp()));applyState(redo.pop())}
 
 /* ===================== rendering ===================== */
 async function loadAssetImg(a){if(assetImgs[a.id])return assetImgs[a.id];return new Promise(res=>{const im=new Image();im.onload=()=>{assetImgs[a.id]=im;res(im)};im.onerror=()=>res(null);im.src=a.dataUrl})}
@@ -945,7 +949,7 @@ function renderComps(){
   if(isSheet)$('#cSheet').onchange=e=>{pushUndo();const p=SHEETS.find(x=>x[0]===e.target.value);const sx=p[1]/c.w,sy=p[2]/c.h;c.preset=p[0];c.w=p[1];c.h=p[2];for(const sd of [c.front,c.back])sd.layers.forEach(L=>{L.x*=sx;L.w*=sx;L.y*=sy;L.h*=sy});renderAll();save()};
   if(!isTok&&!isBoard&&!isBox&&!isDie&&!isSheet)$('#cPreset').onchange=e=>{pushUndo();c.preset=e.target.value;const p=PRESETS.find(p=>p[0]===c.preset);if(p){c.w=p[1];c.h=p[2]}renderAll();save()};
   $('#cSaveModel').onclick=async()=>{const n=prompt(t('saveModel'),c.name);if(!n)return;const ms=(await DB.get('models'))||[];const m=JSON.parse(JSON.stringify(c));m.name=n;m.rows=m.rows.slice(0,3);ms.push({id:uid(),name:n,comp:m,assets:P.assets.filter(a=>JSON.stringify(m).includes(a.name))});await DB.set('models',ms);toast(t('modelSaved'))};
-  $('#cDel').onclick=()=>{if(!confirm(t('deleteComp')+'?'))return;P.components=P.components.filter(x=>x.id!==c.id);sel.comp=P.components[0]?.id||null;renderAll();save()};
+  $('#cDel').onclick=()=>{if(!confirm(t('deleteComp')+'?'))return;delComp(c);toast(t('compDeleted'),[t('undo'),doUndo])};
 }
 function renderLayers(){
   const el=$('#layerList');el.innerHTML='';const sd=side();if(!sd)return;
@@ -1194,8 +1198,8 @@ $('#btnExportZip').onclick=async()=>{const zip=new JSZip();P.name=$('#projName')
 $('#btnImport').onclick=()=>$('#zipFile').click();
 $('#zipFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await snapshot(t('beforeImport'));const zip=await JSZip.loadAsync(f);const pj=JSON.parse(await zip.file('proyecto.json').async('string'));
   for(const a of pj.assets){const zf=zip.file(a.file);if(!zf)continue;const b64=await zf.async('base64');const ext=a.name.split('.').pop().toLowerCase();const mime=ext==='png'?'image/png':ext==='svg'?'image/svg+xml':ext==='webp'?'image/webp':ext==='gif'?'image/gif':'image/jpeg';a.dataUrl=`data:${mime};base64,${b64}`;delete a.file}
-  P=pj;assetImgs={};await registerAllFonts();renderFonts();sel={comp:P.components[0]?.id||null,side:'front',layer:null,row:0};$('#projName').value=P.name||'';renderAll();save();toast(t('imported'))}catch(err){toast('Error: '+err.message)}e.target.value=''};
-$('#btnNew').onclick=async()=>{if(!confirm(t('confirmNew')))return;await snapshot(t('beforeNew'));P=newProject();const c=newComponent();P.components.push(c);sel={comp:c.id,side:'front',layer:null,row:0};$('#projName').value='';renderAll();save()};
+  P=pj;assetImgs={};undo=[];redo=[];await registerAllFonts();renderFonts();sel={comp:P.components[0]?.id||null,side:'front',layer:null,row:0};$('#projName').value=P.name||'';renderAll();save();toast(t('imported'))}catch(err){toast('Error: '+err.message)}e.target.value=''};
+$('#btnNew').onclick=async()=>{if(!confirm(t('confirmNew')))return;await snapshot(t('beforeNew'));P=newProject();undo=[];redo=[];const c=newComponent();P.components.push(c);sel={comp:c.id,side:'front',layer:null,row:0};$('#projName').value='';renderAll();save()};
 $('#btnAddToken').onclick=()=>{const c=newToken();P.components.push(c);sel={comp:c.id,side:'front',layer:null,row:0};renderAll();save()};
 $('#btnAddSheet').onclick=()=>{const c=newSheet();P.components.push(c);sel={comp:c.id,side:'front',layer:null,row:0};Z=3;$('#zoom').value=3;renderAll();save()};
 $('#btnAddBox').onclick=()=>{const c=newBox();P.components.push(c);sel={comp:c.id,side:'front',layer:null,row:0};Z=3;$('#zoom').value=3;renderAll();save()};
@@ -1210,7 +1214,7 @@ $('#btnAddComp').onclick=async()=>{const l=$('#modelList');l.innerHTML='';
   btn.onclick=()=>{$('#dlgModels').close();const c=m.build();P.components.push(c);sel={comp:c.id,side:'front',layer:null,row:0};renderAll();save()};l.appendChild(btn)});$('#dlgModels').showModal()};
 $('#modelsCancel').onclick=()=>$('#dlgModels').close();
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-let toastT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
+let toastT;function toast(m,act){const e=$('#toast');e.textContent=m;e.classList.toggle('act',!!act);if(act){const b=document.createElement('button');b.textContent=act[0];b.onclick=()=>{e.classList.remove('on','act');clearTimeout(toastT);act[1]()};e.appendChild(b)}e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on','act'),act?6000:2200)}
 
 /* ===================== mesa de probas ===================== */
 const TS=2.2; // px per mm on the table
@@ -1366,7 +1370,7 @@ async function cloudOpen(id){try{toast(t('cloudLoading'));const {data,error}=awa
   for(const a of [...(pj.assets||[]),...(pj.fonts||[])]){if(a.dataUrl)continue;
     if(a.path){const r=await sb.storage.from(BUCKET).download(a.path);if(r.data){a.dataUrl=await blobToDataUrl(r.data);continue}}
     const l=local.find(x=>(a.id&&x.id===a.id)||x.name===a.name);if(l?.dataUrl)a.dataUrl=l.dataUrl}
-  await snapshot(t('beforeImport'));pj.cloudId=id;P=pj;assetImgs={};$('#projName').value=P.name||'';sel={comp:P.components[0]?.id||null,side:'front',layer:null,row:0};
+  await snapshot(t('beforeImport'));pj.cloudId=id;P=pj;assetImgs={};undo=[];redo=[];$('#projName').value=P.name||'';sel={comp:P.components[0]?.id||null,side:'front',layer:null,row:0};
   await registerAllFonts();renderFonts();lastFit=null;renderAll();save();$('#dlgCloud').close();
   const miss=P.assets.filter(a=>!a.dataUrl).length;toast(miss?t('cloudMissing',{n:miss}):t('imported'))}catch(e){console.error(e);toast('Error: '+e.message)}}
 async function cloudClean(silent){try{const u=await cloudUsage();const {data,error}=await sb.from(TABLE).select('data');if(error)throw error;
@@ -1389,7 +1393,7 @@ async function renderVersions(){const vs=(await DB.get('versions'))||[];const el
   vs.forEach(v=>{const d=document.createElement('div');d.className='item';const kb=Math.round(v.data.length/1024);d.innerHTML=`<span class="name" style="white-space:normal"><b></b><br><span class="t"></span></span><button class="icon fixed" data-ico="undo" data-tip="restore"></button><button class="icon fixed" data-ico="trash" data-tip="delete"></button>`;
     d.querySelector('b').textContent=(v.name||t('autoVersion'))+(v.proj?' · '+v.proj:'');d.querySelector('.t').textContent=new Date(v.date).toLocaleString()+` · ${kb} KB`;applyIcons(d);
     const [bR,bD]=d.querySelectorAll('button');
-    bR.onclick=async()=>{if(!confirm(t('confirmRestore')))return;await snapshot(t('beforeRestore'));P=JSON.parse(v.data);assetImgs={};$('#projName').value=P.name||'';sel={comp:P.components[0]?.id||null,side:'front',layer:null,row:0};await registerAllFonts();renderFonts();lastFit=null;renderAll();save();$('#dlgVersions').close();toast(t('restored'))};
+    bR.onclick=async()=>{if(!confirm(t('confirmRestore')))return;await snapshot(t('beforeRestore'));P=JSON.parse(v.data);assetImgs={};undo=[];redo=[];$('#projName').value=P.name||'';sel={comp:P.components[0]?.id||null,side:'front',layer:null,row:0};await registerAllFonts();renderFonts();lastFit=null;renderAll();save();$('#dlgVersions').close();toast(t('restored'))};
     bD.onclick=async()=>{const all=(await DB.get('versions'))||[];await DB.set('versions',all.filter(x=>x.id!==v.id));renderVersions()};el.appendChild(d)})}
 $('#btnVersions').onclick=()=>{$('#dlgVersions').showModal();renderVersions()};
 $('#verSave').onclick=async()=>{await snapshot($('#verName').value.trim()||t('manualVersion'));$('#verName').value='';renderVersions();toast(t('saved'))};
