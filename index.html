@@ -759,7 +759,15 @@ function assetByName(n){n=String(n).trim().toLowerCase();if(!n)return null;retur
 const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('forxa',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async get(k){try{const d=await this.open();return new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch{return null}},
  async set(k,v){try{const d=await this.open();return new Promise(res=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})}catch{return false}}};
-let saveT;function save(){for(const k in imgCache)delete imgCache[k];clearTimeout(saveT);saveT=setTimeout(()=>{P.name=$('#projName').value;DB.set('current',JSON.parse(JSON.stringify(P)))},400)}
+let saveT=null;function save(){for(const k in imgCache)delete imgCache[k];clearTimeout(saveT);saveT=setTimeout(flushSave,400)}
+function flushSave(){clearTimeout(saveT);saveT=null;P.name=$('#projName').value;DB.set('current',JSON.parse(JSON.stringify(P)))}
+/* aviso ao pechar: garda xa o que estea pendente e avisa se hai cambios sen subir á nube */
+function cloudSig(){let h=5381;const str=JSON.stringify({...P,name:$('#projName').value},(k,v)=>k==='dataUrl'||k==='table'||k==='cloudId'||k==='path'?undefined:v);for(let i=0;i<str.length;i++)h=(h*33^str.charCodeAt(i))>>>0;return h.toString(36)+'.'+str.length}
+function markCloudClean(){if(!P.cloudId)return;try{localStorage.setItem('forxa.cloudSig.'+P.cloudId,cloudSig())}catch(e){}}
+function cloudDirty(){if(!P||!P.cloudId)return false;let s0=null;try{s0=localStorage.getItem('forxa.cloudSig.'+P.cloudId)}catch(e){}return !!s0&&s0!==cloudSig()}
+addEventListener('pagehide',()=>{if(saveT)flushSave()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT)flushSave()});
+addEventListener('beforeunload',e=>{let warn=false;if(saveT){flushSave();warn=true}try{if(typeof user!=='undefined'&&user&&cloudDirty())warn=true}catch(err){}if(warn){e.preventDefault();e.returnValue=''}});
 function pushUndo(){undo.push(JSON.stringify(comp()));if(undo.length>60)undo.shift();redo=[]}
 function applyState(js){const c=JSON.parse(js);const i=P.components.findIndex(x=>x.id===c.id);if(i>=0)P.components[i]=c;renderAll()}
 function delComp(c){const i=P.components.indexOf(c);if(i<0)return;undo.push(JSON.stringify({__delComp:c,__at:i}));if(undo.length>60)undo.shift();P.components.splice(i,1);sel={comp:P.components[Math.min(i,P.components.length-1)]?.id||null,side:'front',layer:null,row:0};lastFit=null;renderAll();save()}
@@ -1443,14 +1451,14 @@ async function cloudSave(){if(!user)return;try{toast(t('cloudSaving'));P.name=$(
   const row={name:P.name||t('untitled'),data:pj,updated_at:new Date().toISOString()};
   let res;if(P.cloudId)res=await sb.from(TABLE).update(row).eq('id',P.cloudId).select('id');
   if(!P.cloudId||!res.data?.length)res=await sb.from(TABLE).insert({...row,owner:user.id}).select('id');
-  if(res.error)throw res.error;P.cloudId=res.data[0].id;save();updCloud();toast(st.skipped?t('cloudSkipped',{n:st.skipped}):t('cloudSaved'))}catch(e){console.error(e);toast('Error: '+e.message)}}
+  if(res.error)throw res.error;P.cloudId=res.data[0].id;save();markCloudClean();updCloud();toast(st.skipped?t('cloudSkipped',{n:st.skipped}):t('cloudSaved'))}catch(e){console.error(e);toast('Error: '+e.message)}}
 async function cloudOpen(id){try{toast(t('cloudLoading'));const {data,error}=await sb.from(TABLE).select('id,data').eq('id',id).single();if(error)throw error;const pj=data.data;
   const local=[...(P.assets||[]),...(P.fonts||[])];
   for(const a of [...(pj.assets||[]),...(pj.fonts||[])]){if(a.dataUrl)continue;
     if(a.path){const r=await sb.storage.from(BUCKET).download(a.path);if(r.data){a.dataUrl=await blobToDataUrl(r.data);continue}}
     const l=local.find(x=>(a.id&&x.id===a.id)||x.name===a.name);if(l?.dataUrl)a.dataUrl=l.dataUrl}
   await snapshot(t('beforeImport'));pj.cloudId=id;P=pj;assetImgs={};undo=[];redo=[];$('#projName').value=P.name||'';sel={comp:P.components[0]?.id||null,side:'front',layer:null,row:0};
-  await registerAllFonts();renderFonts();lastFit=null;renderAll();save();$('#dlgCloud').close();
+  await registerAllFonts();renderFonts();lastFit=null;renderAll();save();markCloudClean();$('#dlgCloud').close();
   const miss=P.assets.filter(a=>!a.dataUrl).length;toast(miss?t('cloudMissing',{n:miss}):t('imported'))}catch(e){console.error(e);toast('Error: '+e.message)}}
 async function cloudClean(silent){try{const u=await cloudUsage();const {data,error}=await sb.from(TABLE).select('data');if(error)throw error;
   const used=new Set();(data||[]).forEach(r=>[...(r.data?.assets||[]),...(r.data?.fonts||[])].forEach(x=>x.path&&used.add(x.path)));

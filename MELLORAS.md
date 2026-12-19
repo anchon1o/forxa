@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-19: Ao pechar ou recargar a pestana, avísase se o proxecto da nube ten cambios sen subir, e os últimos cambios gárdanse no navegador aínda que se peche xusto despois de facelos.
 - 2026-12-19: Renomear capas directamente na lista: dobre clic no nome (no móbil, tocar outra vez a capa seleccionada), Intro para gardar e Esc para cancelar; pódese desfacer.
 - 2026-12-19: Axuste á reixa no editor: un botón alterna entre 1, 2 e 5 mm ou apagado, debuxa a reixa e as capas encaixan nela ao movelas e redimensionalas (Alt para mover libre).
 - 2026-12-19: Buscar e substituír na táboa de datos (en todas as columnas ou nunha), co número de coincidencias e Ctrl+Z para desfacer; corrixido o texto do buscador de datos, que saía sen traducir.
