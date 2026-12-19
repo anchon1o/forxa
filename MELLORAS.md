@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-19: Mesa de probas: botón «Todos» para tirar á vez todos os dados da mesa, co total no rexistro; no móbil os dados novos xa non aparecen fóra da pantalla.
 - 2026-12-19: Mesa de probas: novo botón «Repartir» baixo cada mazo de cartas para roubar varias cartas á man dunha vez (lembra o último número).
 - 2026-12-19: Buscador na biblioteca de iconas: atopa as iconas polo nome en galego ou castelán e por palabras relacionadas (vida, ouro, fuego…), sen ter en conta os acentos.
 - 2026-12-19: Ao lado de cada selector de cor hai un botón coas cores do proxecto (as máis usadas e as da marca) para reutilizalas cun toque, e pódese desfacer.
