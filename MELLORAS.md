@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-19: No editor, unha pastilla con frechas (‹ 3 / 12 ›) sobre o lenzo permite pasar dunha fila (carta) á seguinte sen buscar o selector, tamén no móbil; no teclado, RePáx e AvPáx.
 - 2026-12-18: Eliminar un compoñente xa se pode desfacer (botón «Desfacer» no aviso, Ctrl+Z ou a frecha de desfacer), e no móbil os avisos xa non quedan tapados pola barra inferior.
 - 2026-12-17: Mesa de probas: os contadores teñen nome (Vida, Ouro…) e tocando o número pódese escribir o valor directamente; os novos contadores xa non saen uns enriba doutros.
 - 2026-12-16: Novos botóns para subir e baixar un compoñente na lista, para escoller a orde en que saen no PDF, na vista previa e na mesa de probas.
