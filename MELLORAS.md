@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-19: Ao lado de cada selector de cor hai un botón coas cores do proxecto (as máis usadas e as da marca) para reutilizalas cun toque, e pódese desfacer.
 - 2026-12-19: Zoom no editor coa roda do rato (ou Ctrl+roda) e con dous dedos no móbil, centrado onde apuntas; arrastrar co dedo fóra da carta despraza a vista, e o botón «Editar capa» xa non se move ao facer zoom.
 - 2026-12-19: No editor, unha pastilla con frechas (‹ 3 / 12 ›) sobre o lenzo permite pasar dunha fila (carta) á seguinte sen buscar o selector, tamén no móbil; no teclado, RePáx e AvPáx.
 - 2026-12-18: Eliminar un compoñente xa se pode desfacer (botón «Desfacer» no aviso, Ctrl+Z ou a frecha de desfacer), e no móbil os avisos xa non quedan tapados pola barra inferior.
