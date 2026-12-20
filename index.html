@@ -352,7 +352,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
   <aside class="right"><div class="sheetHead"><span data-i18n="layers"></span><button class="icon" data-close data-ico="x"></button></div>
     <h2 class="hrow"><span data-i18n="layers"></span><span class="row fixed" style="gap:2px">
       <button class="icon" id="btnMulti" data-ico="multi" data-tip="multiSel"></button><button class="icon" id="btnLayerUp" data-ico="up" data-tip="up"></button><button class="icon" id="btnLayerDown" data-ico="down" data-tip="down"></button>
-      <button class="icon" id="btnLayerDup" data-ico="copy" data-tip="duplicate"></button><button class="icon" id="btnLayerDel" data-ico="trash" data-tip="delete"></button></span></h2>
+      <button class="icon" id="btnLayerDup" data-ico="copy" data-tip="duplicate"></button><button class="icon" id="btnLayerSend" data-ico="send" data-tip="copyTo"></button><button class="icon" id="btnLayerDel" data-ico="trash" data-tip="delete"></button></span></h2>
     <div id="layerList" class="list layers"></div>
     <h2 data-i18n="properties"></h2>
     <div id="props"></div>
@@ -404,6 +404,12 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
     <button id="btnAddSheet"><span data-ico="book"></span><b data-i18n="sheet"></b></button>
   </div>
   <div class="row" style="margin-top:10px"><button id="addClose" data-i18n="cancel"></button></div>
+</dialog>
+<dialog id="dlgCopyTo" style="max-width:380px">
+  <h3 data-i18n="copyTo"></h3>
+  <p class="hint" data-i18n="copyToHint"></p>
+  <div id="copyToList" class="list" style="max-height:50vh;overflow:auto"></div>
+  <div class="row" style="margin-top:10px"><button id="copyToClose" data-i18n="cancel"></button></div>
 </dialog>
 <dialog id="dlgPatterns">
   <h3 data-i18n="patterns"></h3>
@@ -460,7 +466,7 @@ addRow:"+ Fila",addCol:"+ Columna",importCsv:"Importar CSV/Excel",exportCsv:"Exp
 paper:"Papel",margin:"Marxe (mm)",gap:"Separación (mm)",includeBleed:"Incluír sangrado",duplex:"Páxina de reversos",backOffset:"Axuste reverso (mm)",dpi:"Resolución (ppp)",cancel:"Cancelar",generate:"Xerar",
 pdfHint:"Marcas de corte nas marxes. Para dobre cara, imprime voltando polo lado longo.",
 name:"Nome",format:"Formato",width:"Ancho (mm)",height:"Alto (mm)",bleed:"Sangrado (mm)",safe:"Marxe seguro (mm)",radius:"Esquinas (mm)",backMode:"Reverso",backCommon:"Común a todas",backPerRow:"Varía por fila",
-noComp:"Crea un compoñente de cartas para empezar.",noLayer:"Selecciona unha capa.",cards:"cartas",deleteComp:"Eliminar compoñente",compDeleted:"Compoñente eliminado",compRestored:"Compoñente recuperado",
+noComp:"Crea un compoñente de cartas para empezar.",noLayer:"Selecciona unha capa.",cards:"cartas",deleteComp:"Eliminar compoñente",compDeleted:"Compoñente eliminado",compRestored:"Compoñente recuperado",copyTo:"Copiar capas a…",copyToHint:"Escolle o compoñente e a cara onde copiar as capas seleccionadas. Axústanse ao tamaño do destino.",copiedTo:"capas copiadas a",copyToNone:"Selecciona primeiro unha ou máis capas",
 text:"Texto",font:"Fonte",size:"Tamaño (pt)",color:"Cor",align:"Aliñación",valign:"Vertical",bold:"Grosa",italic:"Cursiva",autofit:"Reducir se non cabe",lineH:"Interliñado",
 image:"Imaxe",imgFit:"Axuste",cover:"Recortar",contain:"Encaixar",fill:"Recheo",stroke:"Bordo",strokeW:"Grosor (mm)",opacity:"Opacidade",rotation:"Rotación",
 x:"X (mm)",y:"Y (mm)",w:"Ancho (mm)",h:"Alto (mm)",bg:"Fondo",custom:"Personalizado",
@@ -473,7 +479,7 @@ addRow:"+ Fila",addCol:"+ Columna",importCsv:"Importar CSV/Excel",exportCsv:"Exp
 paper:"Papel",margin:"Margen (mm)",gap:"Separación (mm)",includeBleed:"Incluir sangrado",duplex:"Página de reversos",backOffset:"Ajuste reverso (mm)",dpi:"Resolución (ppp)",cancel:"Cancelar",generate:"Generar",
 pdfHint:"Marcas de corte en los márgenes. Para doble cara, imprime volteando por el lado largo.",
 name:"Nombre",format:"Formato",width:"Ancho (mm)",height:"Alto (mm)",bleed:"Sangrado (mm)",safe:"Margen seguro (mm)",radius:"Esquinas (mm)",backMode:"Reverso",backCommon:"Común a todas",backPerRow:"Varía por fila",
-noComp:"Crea un componente de cartas para empezar.",noLayer:"Selecciona una capa.",cards:"cartas",deleteComp:"Eliminar componente",compDeleted:"Componente eliminado",compRestored:"Componente recuperado",
+noComp:"Crea un componente de cartas para empezar.",noLayer:"Selecciona una capa.",cards:"cartas",deleteComp:"Eliminar componente",compDeleted:"Componente eliminado",compRestored:"Componente recuperado",copyTo:"Copiar capas a…",copyToHint:"Elige el componente y la cara donde copiar las capas seleccionadas. Se ajustan al tamaño del destino.",copiedTo:"capas copiadas a",copyToNone:"Selecciona primero una o más capas",
 text:"Texto",font:"Fuente",size:"Tamaño (pt)",color:"Color",align:"Alineación",valign:"Vertical",bold:"Negrita",italic:"Cursiva",autofit:"Reducir si no cabe",lineH:"Interlineado",
 image:"Imagen",imgFit:"Ajuste",cover:"Recortar",contain:"Encajar",fill:"Relleno",stroke:"Borde",strokeW:"Grosor (mm)",opacity:"Opacidad",rotation:"Rotación",
 x:"X (mm)",y:"Y (mm)",w:"Ancho (mm)",h:"Alto (mm)",bg:"Fondo",custom:"Personalizado",
@@ -507,6 +513,7 @@ dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="
 counter:'<rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 12h3M15.5 10.5v3M14 12h3"/>',
 cube:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',check:'<path d="M5 12l5 5 9-10"/>',keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
 up:'<path d="M12 19V5M6 11l6-6 6 6"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+send:'<rect x="3" y="7" width="11" height="14" rx="2"/><path d="M10 4h9a2 2 0 0 1 2 2v9M14 10l7-7M16 3h5v5"/>',
 copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
 eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 'eye-off':'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/>',
@@ -1091,6 +1098,13 @@ $$('#alignBar [data-al]').forEach(b=>b.onclick=()=>{const L=layer(),c=comp();con
   if(!L||L.locked)return;pushUndo();
   if(a==='l')L.x=c.safe;if(a==='c')L.x=+((c.w-L.w)/2).toFixed(1);if(a==='r')L.x=+(c.w-c.safe-L.w).toFixed(1);if(a==='t')L.y=c.safe;if(a==='m')L.y=+((c.h-L.h)/2).toFixed(1);if(a==='b')L.y=+(c.h-c.safe-L.h).toFixed(1);drawEditor();renderProps(true);save()});
 $('#btnLayerDup').onclick=()=>{const S=selLayers();if(!S.length)return;pushUndo();const ns=S.map(L=>{const n=JSON.parse(JSON.stringify(L));n.id=uid();n.x+=3;n.y+=3;side().layers.push(n);return n.id});setSel(ns);renderAll();save()};
+$('#btnLayerSend').onclick=()=>{const S=selLayers();if(!S.length){toast(t('copyToNone'));return}const el=$('#copyToList');el.innerHTML='';const cur=comp();
+  P.components.forEach(c=>['front','back'].forEach(sd=>{if(!c[sd]?.layers||(c===cur&&sd===sel.side))return;const d=document.createElement('div');d.className='item';d.innerHTML='<span class="name"></span><span class="t"></span>';d.querySelector('.name').textContent=c.name;d.querySelector('.t').textContent=t(sd==='front'?'front':'back');
+    d.onclick=()=>{$('#dlgCopyTo').close();copyLayersTo(S,cur,c,sd)};el.appendChild(d)}));$('#dlgCopyTo').showModal()};
+$('#copyToClose').onclick=()=>$('#dlgCopyTo').close();
+function copyLayersTo(S,from,to,sd){undo.push(JSON.stringify(to));if(undo.length>60)undo.shift();redo=[];const kx=to.w/from.w||1,ky=to.h/from.h||1;
+  const ns=S.map(L=>{const n=JSON.parse(JSON.stringify(L));n.id=uid();if(kx!==1||ky!==1){n.x=+(n.x*kx).toFixed(1);n.w=+(n.w*kx).toFixed(1);n.y=+(n.y*ky).toFixed(1);n.h=+(n.h*ky).toFixed(1)}to[sd].layers.push(n);return n.id});
+  sel.comp=to.id;sel.side=sd;sel.row=Math.min(sel.row,Math.max(0,(to.rows||[]).length-1));setSel(ns);lastFit=null;renderAll();save();toast(ns.length+' '+t('copiedTo')+' '+to.name+' · '+t(sd==='front'?'front':'back'))}
 $('#btnLayerUp').onclick=()=>moveLayer(1);$('#btnLayerDown').onclick=()=>moveLayer(-1);
 function moveLayer(d){const ls=side().layers,i=ls.findIndex(l=>l.id===sel.layer);if(i<0||i+d<0||i+d>=ls.length)return;pushUndo();[ls[i],ls[i+d]]=[ls[i+d],ls[i]];renderAll();save()}
 $('#btnUndo').onclick=doUndo;$('#btnRedo').onclick=doRedo;
