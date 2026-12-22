@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-22: 12 iconas novas na biblioteca (machado, arco, anel, barco, castelo, peixe, cofre, mapa, brúxula, engrenaxe, candado e saco), que tamén se atopan no buscador en galego e castelán.
 - 2026-12-21: As capas de imaxe teñen dúas opcións novas, «Espello ↔» e «Espello ↕», para voltear a ilustración en horizontal ou vertical sen editala fóra (sae igual na vista previa e nas exportacións, e pódese desfacer).
 - 2026-12-20: Novo botón «Copiar capas a…» na lista de capas para copiar as capas seleccionadas a outra cara ou a outro compoñente (axustadas ao seu tamaño), tamén no móbil sen teclado, e pódese desfacer.
 - 2026-12-19: Exportar PDF: un resumo en vivo indica cantas pezas saen, cantas caben por folla, cantas páxinas e os ocos libres na última, e cambia ao tocar marxe, separación, sangrado ou filas.
