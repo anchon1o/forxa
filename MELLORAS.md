@@ -1,6 +1,5 @@
 # Melloras diarias
 
-
 - 2026-12-25: Atallos de teclado para o zoom do editor: + e − achegan ou afastan o lenzo e 0 encaixa a carta na pantalla (tamén con Ctrl, sen que faga zoom o navegador); aparecen na axuda de atallos.
 - 2026-12-24: Tab e Maiús+Tab seleccionan a capa seguinte ou anterior no editor (de arriba abaixo, saltando as ocultas), útil para chegar a capas tapadas por outras; aparece na axuda de atallos.
 - 2026-12-23: Atallos de teclado para a orde das capas: Ctrl+] e Ctrl+[ soben ou baixan a capa un posto, e con Maiús lévana á fronte ou ao fondo (pódese desfacer e aparece na axuda de atallos e nos botóns).
