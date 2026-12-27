@@ -368,6 +368,7 @@ button:disabled{opacity:.35;cursor:default;pointer-events:none}
   <div id="cloudOut">
     <p class="hint" data-i18n="cloudLoginHint"></p>
     <div class="row"><input id="cloudEmail" type="email" placeholder="email@exemplo.gal"><button class="primary fixed" id="cloudLogin" data-i18n="sendLink"></button></div>
+    <button id="cloudCag" style="margin-top:10px">Entrar con Cagando</button>
   </div>
   <div id="cloudIn" hidden>
     <div class="row" style="justify-content:space-between"><span class="hint" id="cloudUser" style="margin:0"></span><button class="small fixed" id="cloudLogout" data-i18n="logout"></button></div>
@@ -1449,11 +1450,16 @@ $('#dlgCard').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#cvNext'
 /* ===================== cloud (Supabase) ===================== */
 const CFG=window.FORXA_CONFIG||{};const BUCKET=CFG.bucket||'forxa',TABLE=CFG.table||'fx_projects';
 let sb=null,user=null;
+/* conta única de Cagando; o acceso por correo segue valendo */
+const cagLib=()=>new Promise((si,non)=>{if(window.Cagando)return si(window.Cagando);const s=document.createElement('script');s.src='https://cagar.vercel.app/conta.js';s.onload=()=>window.Cagando?si(window.Cagando):non(new Error('conta.js'));s.onerror=()=>non(new Error('conta.js'));document.head.appendChild(s)});
+function cagNome(c){return /@contas\.cagar\.vercel\.app$/.test(c||'')?(localStorage.getItem('cag-nome')||'Cagando'):c}
+const cagMal=()=>toast(LANG==='es'?'No hemos podido entrar con Cagando. Prueba otra vez.':'Non puidemos entrar con Cagando. Próbao outra vez.');
 if(CFG.url&&CFG.key&&window.supabase){try{sb=supabase.createClient(CFG.url,CFG.key);$('#btnCloud').hidden=false;
-  sb.auth.getSession().then(({data})=>{user=data.session?.user||null;updCloud()});sb.auth.onAuthStateChange((_e,ss)=>{user=ss?.user||null;updCloud()})}catch(e){console.error(e)}}
+  sb.auth.getSession().then(({data})=>{user=data.session?.user||null;updCloud()});sb.auth.onAuthStateChange((_e,ss)=>{user=ss?.user||null;updCloud()});
+  if(location.hash.includes('cag_codigo='))cagLib().then(C=>C.volta('forxa',async r=>{const e=r&&r.access_token?(await sb.auth.setSession({access_token:r.access_token,refresh_token:r.refresh_token})).error:1;if(e)cagMal();else $('#btnCloud').click()})).catch(cagMal)}catch(e){console.error(e)}}
 const blobToDataUrl=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
 const safeName=n=>String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.-]+/g,'_');
-function updCloud(){$('#btnCloud').classList.toggle('on',!!user);$('#cloudOut').hidden=!!user;$('#cloudIn').hidden=!user;if(user){$('#cloudUser').textContent=user.email;$('#cloudCur').textContent=P?.cloudId?t('cloudLinked'):'';renderCloudList();renderUsage()}}
+function updCloud(){$('#btnCloud').classList.toggle('on',!!user);$('#cloudOut').hidden=!!user;$('#cloudIn').hidden=!user;if(user){$('#cloudUser').textContent=cagNome(user.email);$('#cloudCur').textContent=P?.cloudId?t('cloudLinked'):'';renderCloudList();renderUsage()}}
 async function renderCloudList(){const el=$('#cloudList');el.innerHTML='<p class="hint">…</p>';const {data,error}=await sb.from(TABLE).select('id,name,updated_at').order('updated_at',{ascending:false});
   if(error){el.innerHTML=`<p class="hint">${error.message}</p>`;return}el.innerHTML=data.length?'':`<p class="hint">${t('cloudEmpty')}</p>`;
   data.forEach(r=>{const d=document.createElement('div');d.className='item'+(r.id===P.cloudId?' sel':'');d.innerHTML=`<span class="name" style="white-space:normal"><b></b><br><span class="t"></span></span><button class="icon fixed" data-ico="folder" data-tip="open"></button><button class="icon fixed" data-ico="trash" data-tip="delete"></button>`;
@@ -1506,6 +1512,7 @@ $('#cloudClean').onclick=()=>cloudClean(false);
 $('#btnCloud').onclick=()=>{$('#dlgCloud').showModal();updCloud()};
 $('#cloudClose').onclick=()=>$('#dlgCloud').close();
 $('#cloudLogin').onclick=async()=>{const email=$('#cloudEmail').value.trim();if(!email)return;const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});toast(error?'Error: '+error.message:t('linkSent'))};
+$('#cloudCag').onclick=()=>cagLib().then(C=>C.entrar('forxa')).catch(cagMal);
 $('#cloudLogout').onclick=async()=>{await sb.auth.signOut();updCloud()};
 $('#cloudSave').onclick=cloudSave;
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(sb&&user)cloudSave();else $('#btnExportZip').click()}});
