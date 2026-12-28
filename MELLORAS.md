@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-28: Novos atallos no editor: Ctrl+Maiús+H oculta ou mostra as capas seleccionadas e Ctrl+Maiús+L bloquéaas ou desbloquéaas (pódese desfacer e aparecen na axuda de atallos).
 - 2026-12-27: Novo atallo Ctrl+X para cortar as capas seleccionadas e pegalas noutra cara ou carta con Ctrl+V (aparece na axuda de atallos), e mostrar/ocultar ou bloquear unha capa xa se pode desfacer.
 - 2026-12-26: Catro texturas novas para fondos e reversos: trama cruzada, cubos (en perspectiva), rombos argyle e veta de madeira.
 - 2026-12-25: Atallos de teclado para o zoom do editor: + e − achegan ou afastan o lenzo e 0 encaixa a carta na pantalla (tamén con Ctrl, sen que faga zoom o navegador); aparecen na axuda de atallos.
