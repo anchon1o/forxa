@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-30: Mesa de probas: o botón «dN» abre un menú para tirar d4, d6, d8, d10, d12, d20 ou d100 cun toque, lanzar unha moeda (cara ou cruz, queda no rexistro) ou escoller outro dado, sen ter que escribir no móbil.
 - 2026-12-29: Mesa de probas no móbil: novo botón co reloxo na barra para abrir o rexistro de xogadas e tiradas nun panel lateral (antes non se podía ver no móbil), con botón para pechalo.
 - 2026-12-28: Novos atallos no editor: Ctrl+Maiús+H oculta ou mostra as capas seleccionadas e Ctrl+Maiús+L bloquéaas ou desbloquéaas (pódese desfacer e aparecen na axuda de atallos).
 - 2026-12-27: Novo atallo Ctrl+X para cortar as capas seleccionadas e pegalas noutra cara ou carta con Ctrl+V (aparece na axuda de atallos), e mostrar/ocultar ou bloquear unha capa xa se pode desfacer.
