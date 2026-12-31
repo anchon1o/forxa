@@ -636,6 +636,22 @@ const MODELS=[
     mkLayer('text',{name:'Nome',x:3,y:103,w:64,h:12,text:'{nome}',size:13,font:'Georgia',color:'#2E2A4A'})];
    c.back.layers=[mkLayer('rect',{name:'Bordo',x:4,y:4,w:62,h:112,fill:'',stroke:'#C9A84C',strokeW:0.8,radius:2}),mkLayer('ellipse',{name:'Sol',x:20,y:45,w:30,h:30,fill:'',stroke:'#C9A84C',strokeW:0.8})];
    c.rows=['O Tolo','O Mago','A Sacerdotisa','A Emperatriz','O Emperador'].map((n,i)=>({numero:['0','I','II','III','IV'][i],nome:n,ilustracion:'',cantidade:'1'}));return c}},
+ {id:'quiz',gl:['Preguntas e respostas','Categoría con cor, pregunta diante e resposta no reverso de cada carta'],es:['Preguntas y respuestas','Categoría con color, pregunta delante y respuesta en el reverso de cada carta'],build(){const c=baseCard();c.name='Preguntas';c.backMode='perRow';c.front.bg='#F7EAD7';c.back.bg='#FFFFFF';c.columns=['categoria','cor','pregunta','resposta','cantidade'];
+   const band=()=>[mkLayer('rect',{name:'Banda',x:-3,y:-3,w:69,h:18,fill:'{cor}'}),mkLayer('text',{name:'Categoría',x:5,y:3,w:53,h:9,text:'{categoria}',size:12,bold:true,font:'Sora',color:'#FFFFFF'})];
+   c.front.layers=[...band(),
+    mkLayer('ellipse',{name:'Círculo',x:21.5,y:19,w:20,h:20,fill:'#FFFFFF',stroke:'{cor}',strokeW:0.8}),
+    mkLayer('text',{name:'Interrogación',x:21.5,y:19,w:20,h:20,text:'?',size:34,bold:true,font:'Sora',color:'{cor}'}),
+    mkLayer('text',{name:'Pregunta',x:6,y:42,w:51,h:34,text:'{pregunta}',size:12,bold:true,color:'#0F2A44'}),
+    mkLayer('text',{name:'Número',x:5,y:79,w:53,h:4,text:'{#}/{total}',size:5,color:'#5B655F'})];
+   c.back.layers=[...band(),
+    mkLayer('text',{name:'Etiqueta',x:6,y:22,w:51,h:7,text:LANG==='es'?'Respuesta':'Resposta',size:8,bold:true,color:'{cor}'}),
+    mkLayer('rect',{name:'Liña',x:22,y:30,w:19,h:0.6,fill:'{cor}'}),
+    mkLayer('text',{name:'Resposta',x:6,y:34,w:51,h:42,text:'{resposta}',size:13,bold:true,color:'#0F2A44'}),
+    mkLayer('text',{name:'Número',x:5,y:79,w:53,h:4,text:'{#}/{total}',size:5,color:'#5B655F'})];
+   c.rows=[{categoria:'Xeografía',cor:'#2E86C1',pregunta:'Cal é o río máis longo de Galicia?',resposta:'O Miño',cantidade:'1'},
+     {categoria:'Ciencia',cor:'#27AE60',pregunta:'Cantos planetas ten o sistema solar?',resposta:'Oito',cantidade:'1'},
+     {categoria:'Historia',cor:'#E05A32',pregunta:'En que ano chegou Colón a América?',resposta:'En 1492',cantidade:'1'},
+     {categoria:'Lingua',cor:'#8E44AD',pregunta:'Como se di «mariposa» en galego?',resposta:'Bolboreta',cantidade:'1'}];return c}},
  {id:'french',gl:['Baralla francesa','52 cartas con índices e paus'],es:['Baraja francesa','52 cartas con índices y palos'],build(){const c=baseCard();c.name='Francesa';c.columns=['valor','pau','cor','cantidade'];
    const idx=(x,y,rot)=>[mkLayer('text',{name:'Índice',x,y,w:8,h:7,text:'{valor}',size:12,bold:true,color:'{cor}',rot}),mkLayer('text',{name:'Pau',x,y:rot?y-6:y+6,w:8,h:6,text:'{pau}',size:11,color:'{cor}',rot})];
    c.front.layers=[mkLayer('rect',{name:'Marco',x:3,y:3,w:57,h:82,fill:'',stroke:'#D8D3C8',strokeW:0.3,radius:2}),...idx(3,3,0),...idx(52,78,180),mkLayer('text',{name:'Pau central',x:14,y:24,w:35,h:40,text:'{pau}',size:60,color:'{cor}'})];

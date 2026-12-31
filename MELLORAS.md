@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2026-12-31: Novo modelo de cartas «Preguntas e respostas» (tipo trivial, ideal para a aula): categoría con cor, a pregunta diante e a resposta no reverso de cada carta, con catro exemplos para editar na táboa de datos.
 - 2026-12-30: Mesa de probas: o botón «dN» abre un menú para tirar d4, d6, d8, d10, d12, d20 ou d100 cun toque, lanzar unha moeda (cara ou cruz, queda no rexistro) ou escoller outro dado, sen ter que escribir no móbil.
 - 2026-12-29: Mesa de probas no móbil: novo botón co reloxo na barra para abrir o rexistro de xogadas e tiradas nun panel lateral (antes non se podía ver no móbil), con botón para pechalo.
 - 2026-12-28: Novos atallos no editor: Ctrl+Maiús+H oculta ou mostra as capas seleccionadas e Ctrl+Maiús+L bloquéaas ou desbloquéaas (pódese desfacer e aparecen na axuda de atallos).
