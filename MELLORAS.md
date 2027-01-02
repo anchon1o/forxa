@@ -1,5 +1,6 @@
 # Melloras diarias
 
+- 2027-01-02: As capas de texto teñen un campo novo «Espazado letras (%)» para separar ou xuntar as letras de títulos e nomes (sae igual na vista previa, no comprobador e nas exportacións, e pódese desfacer).
 - 2027-01-01: As capas de texto teñen unha opción nova «MAIÚSCULAS» para mostrar o texto (e os datos {columna}) en maiúsculas sen reescribilo, respectando as [iconas]; sae igual na vista previa, no comprobador e nas exportacións.
 - 2026-12-31: Novo modelo de cartas «Preguntas e respostas» (tipo trivial, ideal para a aula): categoría con cor, a pregunta diante e a resposta no reverso de cada carta, con catro exemplos para editar na táboa de datos.
 - 2026-12-30: Mesa de probas: o botón «dN» abre un menú para tirar d4, d6, d8, d10, d12, d20 ou d100 cun toque, lanzar unha moeda (cara ou cruz, queda no rexistro) ou escoller outro dado, sen ter que escribir no móbil.
